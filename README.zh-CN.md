@@ -2,19 +2,22 @@
 
 # UniOHOS/gki-sdk
 
+[![CI 状态](https://github.com/UniOHOS/gki-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/UniOHOS/gki-sdk/actions/workflows/ci.yml) [![最新版本](https://img.shields.io/github/v/release/UniOHOS/gki-sdk?include_prereleases&label=Release)](https://github.com/UniOHOS/gki-sdk/releases) [![开源许可证: MIT](https://img.shields.io/badge/License-MIT-2563eb)](LICENSE) [![官方文档站](https://img.shields.io/badge/Docs-UniOHOS_Portal-0A59F7)](https://uniohos.github.io/docs/zh/tools/gki-sdk)
+
 **纯 Python 零外部依赖跨芯片 GKI 6.x 内核 ABI、KMI、KCFI、BTF 与设备树离线校验工具箱**
 
+> **官方文档专题**：[GKI SDK 工具链文档 — UniOHOS 文档站](https://uniohos.github.io/docs/zh/tools/gki-sdk)  
 > **开发阶段与合规说明**：UniOHOS 处于早期迭代阶段，接口与目录结构仍可能调整。公开仓库仅存放开源代码、构建配方与文档，不托管任何闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
 
-## 简介
+## 1. 简介
 
 在现代 Android GKI 6.6 / 6.18 平台上编译自定义 Linux 内核或树外 `.ko` 扩展模块时，符号 CRC 漂移（`EXTENDED_MODVERSIONS`）、ARM64 `GOT (311/312)` 重定位、`.this_module` 尺寸不对齐或设备树叠加层异常，都会导致真机拒绝加载模块或启动失败。`UniOHOS/gki-sdk` 仅依赖 Python 标准库（`>= 3.9`，零第三方依赖，源码单一归口于 `gki_porting_sdk/tools/`），可在刷机前于宿主机本地离线完成内核二进制兼容性与设备树校验。
 
 ---
 
-## 内置工具列表（`gki_porting_sdk/tools/`）
+## 2. 内置工具列表（`gki_porting_sdk/tools/`）
 
 | 源码文件 | 安装后 CLI 命令 | 功能说明 |
 | :--- | :--- | :--- |
@@ -31,7 +34,7 @@
 
 ---
 
-## 安装与快速上手
+## 3. 快速上手（安装与离线校验）
 
 ```bash
 pip install -e .
@@ -45,9 +48,16 @@ python3 -m unittest discover -s tests -v
 python3 scripts/check_hygiene.py
 ```
 
-完整 Stage 1 验证流程详见 [设备移植指南](https://uniohos.github.io/docs/zh/guide/porting-guide)。
+---
 
-## 许可证与合规
+## 4. 上下游协同与关联仓库
+
+- **官方文档站点**：[GKI SDK 工具参考](https://uniohos.github.io/docs/zh/tools/gki-sdk) 与 [设备移植指南](https://uniohos.github.io/docs/zh/guide/porting-guide)
+- **下游内核与设备树仓**：[`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel)、[`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) 与 [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules)
+
+---
+
+## 5. 开源许可证与合规
 
 - 采用 [MIT License](LICENSE) 开源发布（`scripts/check_hygiene.py` 采用 `Apache-2.0`）。
 - **开源合规与贡献**：仅接收纯文本源码与配置（不含任何闭源固件或编译二进制），提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md) 与 [`CONTRIBUTING.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。
