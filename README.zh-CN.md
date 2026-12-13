@@ -40,8 +40,10 @@
 pip install -e .
 
 # 离线核验原厂 .ko 零 CRC 漂移与自定义模块零 GOT 重定位
-gki-abi-gate --symvers vendor-modules.symvers --vmlinux-symvers vmlinux.symvers
-gki-kcfi-ko-gate --ko-dir out/kmod
+# （请先在本地准备好自编 out/vmlinux.symvers 与解包后的 .ko 目录）
+gki-abi-gate --our-symvers out/vmlinux.symvers \
+  --moddir vendor_boot=work/vendor_boot_mods
+gki-kcfi-ko-gate --dir out/kmod
 
 # 运行单测与合规自检
 python3 -m unittest discover -s tests -v

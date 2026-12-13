@@ -40,8 +40,10 @@ Porting OpenHarmony or custom Linux 6.6 / 6.18 kernels onto GKI devices can fail
 pip install -e .
 
 # Verify zero vendor .ko CRC drift & zero ARM64 GOT relocations offline
-gki-abi-gate --symvers vendor-modules.symvers --vmlinux-symvers vmlinux.symvers
-gki-kcfi-ko-gate --ko-dir out/kmod
+# (prepare local out/vmlinux.symvers and extracted .ko directories first)
+gki-abi-gate --our-symvers out/vmlinux.symvers \
+  --moddir vendor_boot=work/vendor_boot_mods
+gki-kcfi-ko-gate --dir out/kmod
 
 # Run unit tests & hygiene gate
 python3 -m unittest discover -s tests -v
