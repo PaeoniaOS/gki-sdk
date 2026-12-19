@@ -2,11 +2,11 @@
 
 # PaeoniaOS/gki-sdk
 
-[![CI 状态](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS/gki-sdk?include_prereleases&label=Release)](https://github.com/PaeoniaOS/gki-sdk/releases) [![开源许可证: MIT](https://img.shields.io/badge/License-MIT-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.github.io/docs/zh/tools/gki-sdk)
+[![CI 状态](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS/gki-sdk?include_prereleases&label=%E7%89%88%E6%9C%AC)](https://github.com/PaeoniaOS/gki-sdk/releases) [![开源许可证：MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-PaeoniaOS_%E4%B8%AD%E6%96%87%E9%97%A8%E6%88%B7-D62846)](https://paeoniaos.github.io/docs/zh/tools/gki-sdk)
 
 **纯 Python 零外部依赖跨芯片 GKI 6.x 内核 ABI、KMI、KCFI、BTF 与设备树离线校验工具箱**
 
-> **官方文档专题**：[GKI SDK 工具链文档 — PaeoniaOS 文档站](https://paeoniaos.github.io/docs/zh/tools/gki-sdk)  
+> **官方文档专题**：[GKI SDK 工具链文档：PaeoniaOS 文档站](https://paeoniaos.github.io/docs/zh/tools/gki-sdk)  
 > **开发阶段与合规说明**：PaeoniaOS 处于早期迭代阶段，接口与目录结构仍可能调整。公开仓库仅存放开源代码、构建配方与文档，不托管任何闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
@@ -21,7 +21,7 @@
 
 | 源码文件 | 安装后 CLI 命令 | 功能说明 |
 | :--- | :--- | :--- |
-| `_elfmod.py` | Python 库 (`KoElf`) | 纯 Python ELF64 `.ko` 解析库，原生支持经典 `__versions` 与 Linux 6.18+ `EXTENDED_MODVERSIONS`。 |
+| `_elfmod.py` | Python 库（`KoElf`） | 纯 Python ELF64 `.ko` 解析库，原生支持经典 `__versions` 与 Linux 6.18+ `EXTENDED_MODVERSIONS`。 |
 | `abi-gate.py` | `gki-abi-gate` | 核验原厂 `.ko` 模块闭包与自编 `vmlinux` / `Module.symvers` 符号 CRC 零漂移。 |
 | `kcfi-ko-gate.py` | `gki-kcfi-ko-gate` | 拦截导致 `-ENOEXEC` 的 ARM64 `GOT (311/312)` 重定位，并核验 `.this_module` 尺寸与 KCFI 契约。 |
 | `kmi-check.py` | `gki-kmi-check` | 核对 GKI KMI 符号白名单（`abi_gki_aarch64*`）导出覆盖率。 |
@@ -52,7 +52,7 @@ python3 scripts/check_hygiene.py
 
 ---
 
-## 4. 上下游协同与关联仓库
+## 4. 相关仓库
 
 - **官方文档站点**：[GKI SDK 工具参考](https://paeoniaos.github.io/docs/zh/tools/gki-sdk) 与 [设备移植指南](https://paeoniaos.github.io/docs/zh/guide/porting-guide)
 - **下游内核与设备树仓**：[`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel)、[`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) 与 [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules)

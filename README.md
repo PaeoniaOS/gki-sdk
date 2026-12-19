@@ -52,7 +52,7 @@ python3 scripts/check_hygiene.py
 
 ---
 
-## 4. Upstream & Downstream Ecosystem
+## 4. Related Repositories
 
 - **Official Documentation Portal**: [GKI SDK Reference](https://paeoniaos.github.io/docs/tools/gki-sdk) and [Device Porting Guide](https://paeoniaos.github.io/docs/guide/porting-guide)
 - **Silicon Kernel & DeviceTree Consumers**: [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel), [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree), and [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules)
