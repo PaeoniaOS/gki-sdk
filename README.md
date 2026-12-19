@@ -1,19 +1,19 @@
 **English** | [简体中文](README.zh-CN.md)
 
-# UniOHOS/gki-sdk
+# PaeoniaOS/gki-sdk
 
-[![CI](https://github.com/UniOHOS/gki-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/UniOHOS/gki-sdk/actions/workflows/ci.yml) [![Latest Release](https://img.shields.io/github/v/release/UniOHOS/gki-sdk?include_prereleases&label=Release)](https://github.com/UniOHOS/gki-sdk/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-2563eb)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-UniOHOS_Portal-0A59F7)](https://uniohos.github.io/docs/tools/gki-sdk)
+[![CI](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml) [![Latest Release](https://img.shields.io/github/v/release/PaeoniaOS/gki-sdk?include_prereleases&label=Release)](https://github.com/PaeoniaOS/gki-sdk/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-23644C)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.github.io/docs/tools/gki-sdk)
 
 **Pure-Python Cross-Silicon GKI 6.x Kernel ABI, KMI, KCFI, BTF & DeviceTree Verification Toolkit**
 
-> **Official Documentation**: [GKI SDK Reference — UniOHOS Docs Portal](https://uniohos.github.io/docs/tools/gki-sdk)  
-> **Early Development & Compliance**: UniOHOS is under active development and interfaces may change. Public repositories contain source code, recipes, and documentation only (no proprietary firmware or prebuilt commercial images); see [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) for full compliance and non-affiliation terms.
+> **Official Documentation**: [GKI SDK Reference — PaeoniaOS Docs Portal](https://paeoniaos.github.io/docs/tools/gki-sdk)  
+> **Early Development & Compliance**: PaeoniaOS is under active development and interfaces may change. Public repositories contain source code, recipes, and documentation only (no proprietary firmware or prebuilt commercial images); see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) for full compliance and non-affiliation terms.
 
 ---
 
 ## 1. Overview
 
-Porting OpenHarmony or custom Linux 6.6 / 6.18 kernels onto GKI devices can fail on boot when stock vendor or custom `.ko` modules hit `EXTENDED_MODVERSIONS` CRC drift, ARM64 GOT (`311/312`) relocation rejections, `.gnu.linkonce.this_module` size mismatches, or DeviceTree overlay regressions. `UniOHOS/gki-sdk` verifies these invariants offline on the host using only the Python standard library (`>= 3.9`, zero third-party dependencies, single-source under `gki_porting_sdk/tools/`).
+Porting OpenHarmony or custom Linux 6.6 / 6.18 kernels onto GKI devices can fail on boot when stock vendor or custom `.ko` modules hit `EXTENDED_MODVERSIONS` CRC drift, ARM64 GOT (`311/312`) relocation rejections, `.gnu.linkonce.this_module` size mismatches, or DeviceTree overlay regressions. `PaeoniaOS/gki-sdk` verifies these invariants offline on the host using only the Python standard library (`>= 3.9`, zero third-party dependencies, single-source under `gki_porting_sdk/tools/`).
 
 ---
 
@@ -54,13 +54,13 @@ python3 scripts/check_hygiene.py
 
 ## 4. Upstream & Downstream Ecosystem
 
-- **Official Documentation Portal**: [GKI SDK Reference](https://uniohos.github.io/docs/tools/gki-sdk) and [Device Porting Guide](https://uniohos.github.io/docs/guide/porting-guide)
-- **Silicon Kernel & DeviceTree Consumers**: [`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel), [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree), and [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules)
+- **Official Documentation Portal**: [GKI SDK Reference](https://paeoniaos.github.io/docs/tools/gki-sdk) and [Device Porting Guide](https://paeoniaos.github.io/docs/guide/porting-guide)
+- **Silicon Kernel & DeviceTree Consumers**: [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel), [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree), and [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules)
 
 ---
 
 ## 5. License & Compliance
 
 - Released under the [MIT License](LICENSE) (`scripts/check_hygiene.py` is licensed under `Apache-2.0`).
-- **Compliance & Contributing**: Source and configuration only (zero proprietary binaries); commits require DCO 1.1 sign-off (`git commit -s`). See [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) and [`CONTRIBUTING.md`](https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.md).
+- **Compliance & Contributing**: Source and configuration only (zero proprietary binaries); commits require DCO 1.1 sign-off (`git commit -s`). See [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) and [`CONTRIBUTING.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md).
 - **Non-Affiliation**: Independent open-source community, not affiliated with any silicon or device vendor; brand names are used solely for hardware compatibility identification.

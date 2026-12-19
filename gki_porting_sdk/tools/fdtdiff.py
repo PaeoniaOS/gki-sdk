@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
-"""FDT/DTBO 结构比较工具（UniOHOS GKI SDK）。
+"""FDT/DTBO 结构比较工具（PaeoniaOS GKI SDK）。
 
 用途：
   1. 解析 .dtb/.dtbo，输出节点路径 -> {属性: 原始字节}；

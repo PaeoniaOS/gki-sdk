@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
-"""UniOHOS GKI SDK — pure-Python ELF64, KMI/KCFI, BTF, and FDT/DTBO toolkit."""
+"""PaeoniaOS GKI SDK — pure-Python ELF64, KMI/KCFI, BTF, and FDT/DTBO toolkit."""
 
 __version__ = "0.1.0"

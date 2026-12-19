@@ -1,4 +1,4 @@
-name: UniOHOS/gki-sdk Unit Tests & Hygiene Gate
+name: PaeoniaOS/gki-sdk Unit Tests & Hygiene Gate
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   hygiene:
-    uses: UniOHOS/.github/.github/workflows/reusable-hygiene-gate.yml@main
+    uses: PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main
 
   test:
     runs-on: ubuntu-latest

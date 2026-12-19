@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
-"""Self-contained zero-blob unit tests for UniOHOS/gki-sdk."""
+"""Self-contained zero-blob unit tests for PaeoniaOS/gki-sdk."""
 
 from __future__ import annotations
 

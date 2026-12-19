@@ -24,13 +24,31 @@ import sys
 CRC_RE = re.compile(r'__crc_(\w+)')
 
 
+def read_stock_symvers_checked(path):
+    """读取 Module.symvers 并校验格式与重复符号 -> ({symbol: crc}, duplicates, malformed)。"""
+    out = {}
+    duplicates = []
+    malformed = []
+    with open(path, encoding='utf-8', errors='replace') as fh:
+        for lineno, raw in enumerate(fh, 1):
+            line = raw.rstrip('\r\n')
+            if not line.strip():
+                continue
+            f = line.split('\t')
+            if len(f) < 3 or not re.fullmatch(r'0x[0-9a-fA-F]{8}', f[0]) or not f[1]:
+                malformed.append('%d:%s' % (lineno, line[:80]))
+                continue
+            crc = '0x%08x' % int(f[0], 16)
+            sym = f[1]
+            if sym in out:
+                duplicates.append(sym)
+            out[sym] = crc
+    return out, sorted(set(duplicates)), malformed
+
+
 def read_stock_symvers(path):
     """原厂 Module.symvers -> {symbol: crc}。"""
-    out = {}
-    for line in open(path, encoding='utf-8', errors='replace'):
-        f = line.rstrip('\n').split('\t')
-        if len(f) >= 2 and f[0].startswith('0x'):
-            out[f[1]] = f[0]
+    out, _dups, _bad = read_stock_symvers_checked(path)
     return out
 
 
@@ -119,17 +137,45 @@ def module_kcfi(modules_dir):
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--stock-symvers', required=True)
-    ap.add_argument('--vmlinux', required=True)
+    ap.add_argument('--vmlinux', default=None, help='自编 vmlinux（仅做全表 symvers 比对时可省略）')
     ap.add_argument('--our-symvers', help='自编内核的 vmlinux.symvers（CRC 的可靠来源）')
     ap.add_argument('--kmi', action='append', default=[])
     ap.add_argument('--modules', default=None)
     ap.add_argument('--out', default=None)
+    ap.add_argument('--strict-full-table', action='store_true',
+                    help='严格全表比较门禁：存在缺失基线符号、CRC 漂移、格式/重复异常或缺失必选导出时返回非零')
+    ap.add_argument('--expect-count', type=int, default=None,
+                    help='要求 --our-symvers 精确包含指定条目数')
+    ap.add_argument('--require-symbol', action='append', default=[],
+                    help='必选导出符号，格式 sym 或 sym=0x12345678（可重复）')
     a = ap.parse_args(argv[1:])
 
-    stock = read_stock_symvers(a.stock_symvers)
-    _nm_crc, our_kcfi = nm_symbols(a.vmlinux)
-    our_crc = read_stock_symvers(a.our_symvers) if a.our_symvers else _nm_crc
+    if not a.vmlinux and not a.our_symvers:
+        raise SystemExit('错误: 必须至少提供 --vmlinux 或 --our-symvers 之一')
+
+    stock, stock_dups, stock_bad = read_stock_symvers_checked(a.stock_symvers)
+    if a.vmlinux:
+        _nm_crc, our_kcfi = nm_symbols(a.vmlinux)
+    else:
+        _nm_crc, our_kcfi = {}, {}
+    if a.our_symvers:
+        our_crc, our_dups, our_bad = read_stock_symvers_checked(a.our_symvers)
+    else:
+        our_crc, our_dups, our_bad = _nm_crc, [], []
     kmi = read_kmi(a.kmi) if a.kmi else set()
+
+    req_missing = []
+    req_crc_mismatch = []
+    for spec in a.require_symbol:
+        if '=' in spec:
+            sym, exp_crc = spec.split('=', 1)
+            exp_norm = '0x%08x' % int(exp_crc, 16)
+        else:
+            sym, exp_norm = spec, None
+        if sym not in our_crc:
+            req_missing.append(sym)
+        elif exp_norm is not None and our_crc[sym].lower() != exp_norm.lower():
+            req_crc_mismatch.append('%s(%s!=%s)' % (sym, our_crc[sym], exp_norm))
 
     kmi_cover = {s: (s in our_crc) for s in kmi}
     kmi_missing = sorted(s for s, ok in kmi_cover.items() if not ok)
@@ -176,6 +222,15 @@ def main(argv):
         'kcfi_checked': 0,
         'kcfi_mismatch': [],
         'module_needs_missing': {},
+        'stock_only_list': stock_only[:50],
+        'crc_diff_list': crc_diff[:50],
+        'our_duplicates': our_dups[:50],
+        'our_malformed': our_bad[:20],
+        'stock_duplicates': stock_dups[:50],
+        'stock_malformed': stock_bad[:20],
+        'required_missing': req_missing,
+        'required_crc_mismatch': req_crc_mismatch,
+        'expect_count': a.expect_count,
     }
 
     if a.modules:
@@ -212,6 +267,39 @@ def main(argv):
         open(a.out, 'w', encoding='utf-8').write(text)
         json.dump(result, open(a.out + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('写出 %s / %s.json' % (a.out, a.out))
+
+    gate_errors = []
+    if a.expect_count is not None and len(our_crc) != a.expect_count:
+        gate_errors.append('symbol_count=%d != expect=%d' % (len(our_crc), a.expect_count))
+    if req_missing:
+        gate_errors.append('required_missing=%s' % ','.join(req_missing))
+    if req_crc_mismatch:
+        gate_errors.append('required_crc_mismatch=%s' % ','.join(req_crc_mismatch))
+    if a.strict_full_table:
+        if our_dups:
+            gate_errors.append('our_duplicates=%d' % len(our_dups))
+        if our_bad:
+            gate_errors.append('our_malformed=%d' % len(our_bad))
+        if stock_dups:
+            gate_errors.append('stock_duplicates=%d' % len(stock_dups))
+        if stock_bad:
+            gate_errors.append('stock_malformed=%d' % len(stock_bad))
+        if stock_only:
+            gate_errors.append('stock_only=%d(%s)' % (len(stock_only), ','.join(stock_only[:10])))
+        if crc_diff:
+            gate_errors.append('crc_diff=%d(%s)' % (len(crc_diff), ','.join(crc_diff[:10])))
+        if kmi_missing:
+            gate_errors.append('kmi_missing=%d' % len(kmi_missing))
+        if kmi_crc_diff:
+            gate_errors.append('kmi_crc_diff=%d' % len(kmi_crc_diff))
+        if result['kcfi_mismatch']:
+            gate_errors.append('kcfi_mismatch=%d' % len(result['kcfi_mismatch']))
+        if result['module_needs_missing']:
+            gate_errors.append('module_needs_missing=%d' % len(result['module_needs_missing']))
+
+    if gate_errors:
+        sys.stderr.write('KMI_FULL_TABLE_GATE_FAIL: ' + '; '.join(gate_errors) + '\n')
+        return 1
     return 0
 
 
