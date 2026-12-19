@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "paeonia-gki-sdk"
-version = "0.1.0"
+version = "0.2.0"
 description = "Pure-Python cross-silicon GKI 6.x kernel ABI, KMI, KCFI, BTF, and DeviceTree verification toolkit by PaeoniaOS"
 readme = "README.md"
 license = {text = "MIT"}
@@ -14,7 +14,7 @@ authors = [
 ]
 keywords = ["linux-kernel", "gki", "kmi", "kcfi", "devicetree", "fdt", "openharmony", "android"]
 classifiers = [
-  "Development Status :: 4 - Beta",
+  "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
