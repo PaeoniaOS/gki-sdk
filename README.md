@@ -2,11 +2,11 @@
 
 # PaeoniaOS/gki-sdk
 
-[![CI](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml) [![Latest Release](https://img.shields.io/github/v/release/PaeoniaOS/gki-sdk?include_prereleases&label=Release)](https://github.com/PaeoniaOS/gki-sdk/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-23644C)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.github.io/docs/tools/gki-sdk)
+[![CI](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml) [![Latest Release](https://img.shields.io/github/v/release/PaeoniaOS/gki-sdk?include_prereleases&label=Release)](https://github.com/PaeoniaOS/gki-sdk/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-23644C)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.com/tools/gki-sdk)
 
 **Pure-Python Cross-Silicon GKI 6.x Kernel ABI, KMI, KCFI, BTF & DeviceTree Verification Toolkit**
 
-> **Official Documentation**: [GKI SDK Reference — PaeoniaOS Docs Portal](https://paeoniaos.github.io/docs/tools/gki-sdk)  
+> **Official Documentation**: [GKI SDK Reference — PaeoniaOS Docs Portal](https://paeoniaos.com/tools/gki-sdk)  
 > **Project Scope & Compliance**: **Bringing HarmonyOS to more devices.** PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
@@ -53,7 +53,7 @@ python3 -m unittest discover -s tests -v
 
 ## 4. Related Repositories
 
-- **Official Documentation Portal**: [GKI SDK Reference](https://paeoniaos.github.io/docs/tools/gki-sdk) and [Device Porting Guide](https://paeoniaos.github.io/docs/guide/porting-guide)
+- **Official Documentation Portal**: [GKI SDK Reference](https://paeoniaos.com/tools/gki-sdk) and [Device Porting Guide](https://paeoniaos.com/guide/porting-guide)
 - **Silicon Kernel & DeviceTree Consumers**: [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel), [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree), and [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules)
 
 ---
