@@ -2,11 +2,11 @@
 
 # PaeoniaOS/gki-sdk
 
-[![CI 状态](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS/gki-sdk?include_prereleases&label=%E7%89%88%E6%9C%AC)](https://github.com/PaeoniaOS/gki-sdk/releases) [![开源许可证：MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-PaeoniaOS_%E4%B8%AD%E6%96%87%E9%97%A8%E6%88%B7-D62846)](https://paeoniaos.github.io/docs/zh/tools/gki-sdk)
+[![CI 状态](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/PaeoniaOS/gki-sdk/actions/workflows/ci.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS/gki-sdk?include_prereleases&label=%E7%89%88%E6%9C%AC)](https://github.com/PaeoniaOS/gki-sdk/releases) [![开源许可证：MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-PaeoniaOS_%E4%B8%AD%E6%96%87%E9%97%A8%E6%88%B7-D62846)](https://paeoniaos.com/zh/tools/gki-sdk)
 
 **纯 Python 零外部依赖跨芯片 GKI 6.x 内核 ABI、KMI、KCFI、BTF 与设备树离线校验工具箱**
 
-> **官方文档专题**：[GKI SDK 工具链文档：PaeoniaOS 文档站](https://paeoniaos.github.io/docs/zh/tools/gki-sdk)  
+> **官方文档专题**：[GKI SDK 工具链文档：PaeoniaOS 文档站](https://paeoniaos.com/zh/tools/gki-sdk)  
 > **项目定位与合规说明**：**把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
@@ -53,7 +53,7 @@ python3 -m unittest discover -s tests -v
 
 ## 4. 相关仓库
 
-- **官方文档站点**：[GKI SDK 工具参考](https://paeoniaos.github.io/docs/zh/tools/gki-sdk) 与 [设备移植指南](https://paeoniaos.github.io/docs/zh/guide/porting-guide)
+- **官方文档站点**：[GKI SDK 工具参考](https://paeoniaos.com/zh/tools/gki-sdk) 与 [设备移植指南](https://paeoniaos.com/zh/guide/porting-guide)
 - **下游内核与设备树仓**：[`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel)、[`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) 与 [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules)
 
 ---
