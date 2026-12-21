@@ -7,7 +7,7 @@
 **Pure-Python Cross-Silicon GKI 6.x Kernel ABI, KMI, KCFI, BTF & DeviceTree Verification Toolkit**
 
 > **Official Documentation**: [GKI SDK Reference — PaeoniaOS Docs Portal](https://paeoniaos.github.io/docs/tools/gki-sdk)  
-> **Project Scope & Compliance**: PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
+> **Project Scope & Compliance**: **Bringing HarmonyOS to more devices.** PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
 
