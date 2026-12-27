@@ -17,7 +17,20 @@
 
 ---
 
-## 2. 内置工具列表（`gki_porting_sdk/tools/`）
+## 2. 仓库目录索引与内置工具列表
+
+### 仓库目录结构（共 `24` 个受管文件）
+
+| 目录 / 文件路径 | 职责与包含内容 |
+| :--- | :--- |
+| [`gki_porting_sdk/`](gki_porting_sdk/) | Python 包根目录（`__init__.py` 包元信息与 [`cli.py`](gki_porting_sdk/cli.py) 命令行入口包装层）。 |
+| [`gki_porting_sdk/tools/`](gki_porting_sdk/tools/) | 单源纯 Python 校验工具集（`_elfmod.py` 核心解析库 + 下方 9 个独立 CLI 脚本）。 |
+| [`tests/`](tests/) | 零二进制离线主机回归单测套件（[`test_gki_sdk.py`](tests/test_gki_sdk.py)），覆盖 CLI 自检、DTBO 打包拆包、FDT 对比与 `_elfmod`。 |
+| [`scripts/`](scripts/) | 仓库卫生、零二进制、防凭据泄露与 DCO 1.1 校验门禁（[`check_hygiene.py`](scripts/check_hygiene.py)）。 |
+| [`.github/`](.github/) | CI 校验工作流（[`ci.yml`](.github/workflows/ci.yml)）、PR 助手、Stale 生命周期、`dependabot.yml` 与 `CODEOWNERS`。 |
+| [`pyproject.toml`](pyproject.toml)、[`LICENSE`](LICENSE)、`.gitignore`、`README*.md` | 包配置（`paeonia-gki-sdk`）、MIT 许可证全文、忽略规则与中英双语根文档。 |
+
+### 内置工具列表（`gki_porting_sdk/tools/`）
 
 | 源码文件 | 安装后 CLI 命令 | 功能说明 |
 | :--- | :--- | :--- |

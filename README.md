@@ -17,7 +17,20 @@ Porting OpenHarmony or custom Linux 6.6 / 6.18 kernels onto GKI devices can fail
 
 ---
 
-## 2. Included Tools (`gki_porting_sdk/tools/`)
+## 2. Repository Directory Index & Included Tools
+
+### Repository Layout (`24` Tracked Files)
+
+| Path | Scope & Responsibility |
+| :--- | :--- |
+| [`gki_porting_sdk/`](gki_porting_sdk/) | Python package root (`__init__.py` package metadata and [`cli.py`](gki_porting_sdk/cli.py) console-script entry points). |
+| [`gki_porting_sdk/tools/`](gki_porting_sdk/tools/) | Single-source pure-Python verification suite (`_elfmod.py` library + 9 standalone CLI scripts listed below). |
+| [`tests/`](tests/) | Zero-blob offline host regression suite ([`test_gki_sdk.py`](tests/test_gki_sdk.py)) covering CLI help, DTBO round-trip, FDT diff, and `_elfmod`. |
+| [`scripts/`](scripts/) | Repository hygiene, zero-blob, secret, and DCO 1.1 verification gate ([`check_hygiene.py`](scripts/check_hygiene.py)). |
+| [`.github/`](.github/) | CI workflow ([`ci.yml`](.github/workflows/ci.yml)), PR assistant, stale lifecycle, `dependabot.yml`, and `CODEOWNERS`. |
+| [`pyproject.toml`](pyproject.toml), [`LICENSE`](LICENSE), `.gitignore`, `README*.md` | Package metadata (`paeonia-gki-sdk`), MIT license text, ignore rules, and bilingual repository documentation. |
+
+### Included Tools (`gki_porting_sdk/tools/`)
 
 | Module | Installed CLI | Function |
 | :--- | :--- | :--- |
