@@ -87,8 +87,8 @@ gki-abi-gate --our-symvers "$OUR_VMLINUX_SYMVERS" \
 gki-kcfi-ko-gate --dir "$OUT_KMOD_DIR"
 ```
 
-- **Current unit-test coverage**: `tests/test_gki_sdk.py` runs end-to-end offline tests for `gki-mkdtboimg`, `gki-dtbo-extract`, `gki-fdtdiff`, and `gki-kmi-check`, plus import checks for `KoElf`.
-- **Remaining 5 tools** (`gki-abi-gate`, `gki-kcfi-ko-gate`, `gki-btf-diff`, `gki-module-inventory`, `gki-export-mod-symvers`): full pure-Python implementations are included, while current CI runs CLI `--help` smoke checks because end-to-end verification requires real ARM64 `.ko` / `vmlinux` binaries.
+- **Current unit-test & CI scope**: `tests/test_gki_sdk.py` exercises **all 9 CLI tools** (`gki-abi-gate`, `gki-kcfi-ko-gate`, `gki-kmi-check`, `gki-btf-diff`, `gki-module-inventory`, `gki-export-mod-symvers`, `gki-fdtdiff`, `gki-mkdtboimg`, `gki-dtbo-extract`) plus `KoElf` end-to-end across positive and negative paths using pure-Python in-memory synthetic ELF64, BTF, KMI, and DTBO fixtures.
+- **Not verified in public CI**: Real OEM `.ko` / `vmlinux` / `Image` binaries, kernel compilation, or on-device module loading (run those locally on your host against your own build outputs).
 - Works across both **Route A (Pure OSS)** and **Route B (Local BYOF)** kernel workflows.
 
 </details>

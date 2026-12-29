@@ -87,8 +87,8 @@ gki-abi-gate --our-symvers "$OUR_VMLINUX_SYMVERS" \
 gki-kcfi-ko-gate --dir "$OUT_KMOD_DIR"
 ```
 
-- **当前单测覆盖**：`tests/test_gki_sdk.py` 已覆盖 `gki-mkdtboimg`、`gki-dtbo-extract`、`gki-fdtdiff` 与 `gki-kmi-check` 的离线端到端测试及 `KoElf` 导入检查。
-- **其余 5 个工具**（`gki-abi-gate`、`gki-kcfi-ko-gate`、`gki-btf-diff`、`gki-module-inventory`、`gki-export-mod-symvers`）：源码为完整纯 Python 实现，但当前 CI 仅校验 CLI `--help` 冒烟，完整实测需结合真实 ARM64 `.ko` 或 `vmlinux` 产物运行。
+- **当前单测与 CI 边界**：`tests/test_gki_sdk.py` 使用纯 Python 内存合成的最小 ELF64、BTF、KMI 与 DTBO 夹具，端到端覆盖**全部 9 个 CLI 工具**（`gki-abi-gate`、`gki-kcfi-ko-gate`、`gki-kmi-check`、`gki-btf-diff`、`gki-module-inventory`、`gki-export-mod-symvers`、`gki-fdtdiff`、`gki-mkdtboimg`、`gki-dtbo-extract`）与 `KoElf` 的正向与负向路径。
+- **公开 CI 未覆盖项**：不校验真实厂商 `.ko` / `vmlinux` / `Image` 二进制、不执行内核编译，也不执行真机模块加载（需在宿主机对接本地自编产物运行）。
 - 同时服务于 **路线 A（纯开源）** 与 **路线 B（本地 BYOF）** 的内核构建校验环节。
 
 </details>

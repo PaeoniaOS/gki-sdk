@@ -1,3 +1,5 @@
+# CI Scope — Verifies: scheduled 60-day inactivity labeling and 14-day stale close lifecycle for open issues and PRs.
+# CI Scope — Does NOT verify: Python tests, CLI packaging, or repository hygiene.
 name: Stale Issue & PR Lifecycle
 
 on:
