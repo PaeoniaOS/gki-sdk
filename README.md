@@ -24,7 +24,7 @@
 </p>
 
 > [!NOTE]
-> PaeoniaOS is **not a standalone operating system** or distribution. This repository ships pure-Python (`>= 3.9`, stdlib only) verification tooling with zero vendor firmware or compiled binaries. See [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
+> PaeoniaOS is **not a standalone operating system** or distribution. This repository ships pure-Python (`>= 3.9`, stdlib only) verification tooling with zero vendor firmware or compiled binaries. See [`PaeoniaOS/.github/LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 Catch `EXTENDED_MODVERSIONS` symbol CRC drift, ARM64 GOT (`311/312`) relocations, `.gnu.linkonce.this_module` size mismatches, and DTBO regressions on your host machine before flashing a single image.
 
@@ -53,29 +53,53 @@ Catch `EXTENDED_MODVERSIONS` symbol CRC drift, ARM64 GOT (`311/312`) relocations
 | `gki-dtbo-extract` | `dtbo-extract.py` | Lists and extracts individual `.dtbo` entries from `dtbo.img`. |
 | `KoElf` library | `_elfmod.py` | Pure-Python ELF64 `.ko` parser supporting classic `__versions` and `EXTENDED_MODVERSIONS`. |
 
-## Quickstart
+## Quickstart (Verified Offline)
+
+All commands below run out of the box on a fresh clone with Python `>= 3.9` (zero third-party packages and zero external kernel files required):
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 
-# Check vendor .ko CRC alignment and out-of-tree .ko relocations offline
-gki-abi-gate --our-symvers out/vmlinux.symvers \
-  --moddir vendor_boot=work/vendor_boot_mods
-gki-kcfi-ko-gate --dir out/kmod
+# 1. Run built-in unit tests and repository hygiene checks
+python3 -m unittest discover -s tests -v
+python3 scripts/check_hygiene.py
+
+# 2. Try gki-mkdtboimg, gki-dtbo-extract, and gki-kmi-check on synthetic minimal inputs
+DEMO="$(mktemp -d)"
+python3 -c "import pathlib, tests.test_gki_sdk as t; pathlib.Path('$DEMO/e0.dtbo').write_bytes(t._make_minimal_dtb())"
+gki-mkdtboimg --out "$DEMO/dtbo.img" --entry "$DEMO/e0.dtbo"
+gki-dtbo-extract --img "$DEMO/dtbo.img" --info
+
+printf '0x12345678\tprintk\tvmlinux\tEXPORT_SYMBOL\n' > "$DEMO/stock.symvers"
+cp "$DEMO/stock.symvers" "$DEMO/our.symvers"
+gki-kmi-check --stock-symvers "$DEMO/stock.symvers" --our-symvers "$DEMO/our.symvers" --strict-full-table
 ```
 
 <details>
-<summary>Host unit tests &amp; hygiene checks</summary>
+<summary>Checking real kernel builds &amp; current CI test scope</summary>
+
+When checking your own kernel build artifacts, point the environment variables below at your local `vmlinux.symvers` and `.ko` directories:
 
 ```bash
-python3 -m unittest discover -s tests -v
-python3 scripts/check_hygiene.py
+gki-abi-gate --our-symvers "$OUR_VMLINUX_SYMVERS" \
+  --moddir "vendor_boot=$VENDOR_BOOT_MODS_DIR"
+gki-kcfi-ko-gate --dir "$OUT_KMOD_DIR"
 ```
 
-- All checks run purely offline on Linux with Python `>= 3.9` and zero third-party packages.
+- **Current unit-test coverage**: `tests/test_gki_sdk.py` runs end-to-end offline tests for `gki-mkdtboimg`, `gki-dtbo-extract`, `gki-fdtdiff`, and `gki-kmi-check`, plus import checks for `KoElf`.
+- **Remaining 5 tools** (`gki-abi-gate`, `gki-kcfi-ko-gate`, `gki-btf-diff`, `gki-module-inventory`, `gki-export-mod-symvers`): full pure-Python implementations are included, while current CI runs CLI `--help` smoke checks because end-to-end verification requires real ARM64 `.ko` / `vmlinux` binaries.
 - Works across both **Route A (Pure OSS)** and **Route B (Local BYOF)** kernel workflows.
 
 </details>
+
+## References & Credits
+
+- [Android GKI Architecture](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image) & [Android GKI Release Builds](https://source.android.com/docs/core/architecture/kernel/gki-release-builds) (`Apache-2.0` / `CC-BY-4.0`)
+- [AOSP `kernel/common`](https://android.googlesource.com/kernel/common/) (`GPL-2.0-only`)
+- [Device Tree Specification](https://www.devicetree.org/) (`Apache-2.0`)
+- [Linux Kernel Archives](https://www.kernel.org/) & [Linux Kernel Documentation](https://docs.kernel.org/) (`GPL-2.0-only`)
+- Full upstream reference catalog: [paeoniaos.com/community/references](https://paeoniaos.com/community/references)
 
 ## Links & License
 
