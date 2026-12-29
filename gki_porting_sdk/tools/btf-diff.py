@@ -12,9 +12,7 @@ vendor BTF 从 stock Image 里直接扫描得到（.BTF 段在镜像里，非 EL
 输出：结构体大小/成员数、成员的增删与偏移变化；函数原型的参数类型序列。
 """
 import argparse
-import re
 import struct
-import subprocess
 import sys
 
 BTF_MAGIC = 0xEB9F
@@ -28,15 +26,36 @@ EXTRA_SIZE = {1: 4, 3: 12, 4: None, 5: None, 6: None, 13: None, 14: 4, 15: None,
               16: 0, 17: 4, 19: None}
 
 
+def _extract_elf64_section(blob, target_name):
+    """Pure-Python ELF64 little-endian section extractor (no external readelf)."""
+    if len(blob) < 64 or blob[:4] != b'\x7fELF' or blob[4] != 2 or blob[5] != 1:
+        return None
+    (e_shoff,) = struct.unpack_from('<Q', blob, 0x28)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from('<HHH', blob, 0x3A)
+    if e_shoff == 0 or e_shnum == 0 or e_shstrndx >= e_shnum or e_shentsize < 64:
+        return None
+    if e_shoff + e_shnum * e_shentsize > len(blob):
+        return None
+    shstr_hdr = e_shoff + e_shstrndx * e_shentsize
+    _, _, _, _, shstr_off, shstr_sz = struct.unpack_from('<IIQQQQ', blob, shstr_hdr)
+    shstr = blob[shstr_off:shstr_off + shstr_sz]
+    for idx in range(e_shnum):
+        hdr_off = e_shoff + idx * e_shentsize
+        name_off, _typ, _flags, _addr, sec_off, sec_sz = struct.unpack_from('<IIQQQQ', blob, hdr_off)
+        end = shstr.find(b'\x00', name_off)
+        if end < 0:
+            continue
+        if shstr[name_off:end] == target_name:
+            return blob[sec_off:sec_off + sec_sz]
+    return None
+
+
 def find_btf_blob(blob):
     if blob[:4] == b'\x7fELF':
-        h = subprocess.run(['readelf', '-S', '-W', '/dev/stdin'], input=blob,
-                           capture_output=True).stdout.decode('utf-8', 'replace')
-        m = re.search(r'\.BTF\s+PROGBITS\s+[0-9a-f]+\s+([0-9a-f]+)\s+([0-9a-f]+)', h)
-        if not m:
+        sec = _extract_elf64_section(blob, b'.BTF')
+        if not sec:
             raise SystemExit('ELF 里找不到 .BTF 段')
-        off, size = int(m.group(1), 16), int(m.group(2), 16)
-        return blob[off:off + size]
+        return sec
     i = 0
     while True:
         i = blob.find(b'\x9f\xeb', i)

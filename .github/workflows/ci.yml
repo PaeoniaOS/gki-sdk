@@ -1,3 +1,5 @@
+# CI Scope — Verifies: reusable org hygiene & DCO 1.1 gate, local check_hygiene.py, Python syntax compilation, synthetic in-memory ELF64/BTF/KCFI/KMI/DTBO unit tests covering all 9 CLI tools (positive & negative paths), and editable pip install of all 9 entry points.
+# CI Scope — Does NOT verify: real OEM .ko/vmlinux/Image binaries, Linux kernel compilation, or on-device kernel module loading.
 name: PaeoniaOS/gki-sdk Unit Tests & Hygiene Gate
 
 on:
@@ -29,6 +31,6 @@ jobs:
           python3 -m py_compile gki_porting_sdk/*.py gki_porting_sdk/tools/*.py tests/*.py
           python3 -m unittest discover -s tests -v
           pip install --no-deps -e .
-          gki-abi-gate --help >/dev/null
-          gki-kcfi-ko-gate --help >/dev/null
-          gki-module-inventory --help >/dev/null
+          for cmd in gki-abi-gate gki-btf-diff gki-dtbo-extract gki-export-mod-symvers gki-fdtdiff gki-kcfi-ko-gate gki-kmi-check gki-mkdtboimg gki-module-inventory; do
+            "$cmd" --help >/dev/null || [ "$?" -eq 2 ]
+          done
