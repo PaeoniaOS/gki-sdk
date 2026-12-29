@@ -120,6 +120,57 @@ class TestGkiSdk(unittest.TestCase):
             )
             self.assertIn("status", proc_diff.stdout)
 
+    def test_kmi_check_strict_pass_and_crc_mismatch(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            stock = os.path.join(td, "stock.symvers")
+            ours = os.path.join(td, "our.symvers")
+            Path(stock).write_text(
+                "0x12345678\tprintk\tvmlinux\tEXPORT_SYMBOL\n",
+                encoding="utf-8",
+            )
+            Path(ours).write_text(
+                "0x12345678\tprintk\tvmlinux\tEXPORT_SYMBOL\n",
+                encoding="utf-8",
+            )
+            pass_proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    os.path.join(TOOLS_DIR, "kmi-check.py"),
+                    "--stock-symvers",
+                    stock,
+                    "--our-symvers",
+                    ours,
+                    "--strict-full-table",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            self.assertEqual(pass_proc.returncode, 0, pass_proc.stderr)
+
+            Path(ours).write_text(
+                "0xdeadbeef\tprintk\tvmlinux\tEXPORT_SYMBOL\n",
+                encoding="utf-8",
+            )
+            fail_proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    os.path.join(TOOLS_DIR, "kmi-check.py"),
+                    "--stock-symvers",
+                    stock,
+                    "--our-symvers",
+                    ours,
+                    "--strict-full-table",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            self.assertNotEqual(fail_proc.returncode, 0)
+            self.assertIn("crc_diff=1", fail_proc.stderr)
+
     def test_elfmod_module_importable(self) -> None:
         self.assertTrue(hasattr(_elfmod, "KoElf"))
 

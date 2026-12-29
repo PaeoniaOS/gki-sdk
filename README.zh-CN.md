@@ -24,7 +24,7 @@
 </p>
 
 > [!NOTE]
-> PaeoniaOS **并非独立操作系统**或发行版，不开发新操作系统。本仓库仅提供纯 Python（`>= 3.9`，仅依赖标准库）离线校验工具，不含厂商闭源固件或编译产物，详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+> PaeoniaOS **并非独立操作系统**或发行版，不开发新操作系统。本仓库仅提供纯 Python（`>= 3.9`，仅依赖标准库）离线校验工具，不含厂商闭源固件或编译产物，详见 [`PaeoniaOS/.github/LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 在刷写内核或树外模块前，在宿主机离线拦截 `EXTENDED_MODVERSIONS` 符号 CRC 漂移、ARM64 `GOT (311/312)` 重定位、`.gnu.linkonce.this_module` 尺寸不匹配与 DTBO 回归。
 
@@ -53,29 +53,53 @@
 | `gki-dtbo-extract` | `dtbo-extract.py` | 解析并提取 `dtbo.img` 中的单个 `.dtbo` 条目。 |
 | `KoElf` 库 | `_elfmod.py` | 纯 Python ELF64 `.ko` 解析器，支持经典 `__versions` 与 `EXTENDED_MODVERSIONS`。 |
 
-## 快速开始
+## 快速开始（离线直接可跑）
+
+以下命令在干净克隆的仓库内即可直接运行（仅需 Python `>= 3.9` 标准库，无需外部内核产物）：
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 
-# 离线核验原厂 .ko 符号 CRC 与树外 .ko 重定位
-gki-abi-gate --our-symvers out/vmlinux.symvers \
-  --moddir vendor_boot=work/vendor_boot_mods
-gki-kcfi-ko-gate --dir out/kmod
+# 1. 运行内置单元测试与仓库卫生门禁
+python3 -m unittest discover -s tests -v
+python3 scripts/check_hygiene.py
+
+# 2. 基于最小合成输入离线验证 gki-mkdtboimg、gki-dtbo-extract 与 gki-kmi-check
+DEMO="$(mktemp -d)"
+python3 -c "import pathlib, tests.test_gki_sdk as t; pathlib.Path('$DEMO/e0.dtbo').write_bytes(t._make_minimal_dtb())"
+gki-mkdtboimg --out "$DEMO/dtbo.img" --entry "$DEMO/e0.dtbo"
+gki-dtbo-extract --img "$DEMO/dtbo.img" --info
+
+printf '0x12345678\tprintk\tvmlinux\tEXPORT_SYMBOL\n' > "$DEMO/stock.symvers"
+cp "$DEMO/stock.symvers" "$DEMO/our.symvers"
+gki-kmi-check --stock-symvers "$DEMO/stock.symvers" --our-symvers "$DEMO/our.symvers" --strict-full-table
 ```
 
 <details>
-<summary>运行宿主机单测与仓库卫生门禁</summary>
+<summary>对真实内核产物运行校验与当前测试范围说明</summary>
+
+校验自编内核与模块产物时，请先通过环境变量指向本地真实的 `vmlinux.symvers` 与 `.ko` 目录：
 
 ```bash
-python3 -m unittest discover -s tests -v
-python3 scripts/check_hygiene.py
+gki-abi-gate --our-symvers "$OUR_VMLINUX_SYMVERS" \
+  --moddir "vendor_boot=$VENDOR_BOOT_MODS_DIR"
+gki-kcfi-ko-gate --dir "$OUT_KMOD_DIR"
 ```
 
-- 全部工具仅需 Python `>= 3.9` 标准库即可在宿主机离线运行。
+- **当前单测覆盖**：`tests/test_gki_sdk.py` 已覆盖 `gki-mkdtboimg`、`gki-dtbo-extract`、`gki-fdtdiff` 与 `gki-kmi-check` 的离线端到端测试及 `KoElf` 导入检查。
+- **其余 5 个工具**（`gki-abi-gate`、`gki-kcfi-ko-gate`、`gki-btf-diff`、`gki-module-inventory`、`gki-export-mod-symvers`）：源码为完整纯 Python 实现，但当前 CI 仅校验 CLI `--help` 冒烟，完整实测需结合真实 ARM64 `.ko` 或 `vmlinux` 产物运行。
 - 同时服务于 **路线 A（纯开源）** 与 **路线 B（本地 BYOF）** 的内核构建校验环节。
 
 </details>
+
+## 参考资料与致谢
+
+- [Android GKI 架构文档](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image) 与 [Android GKI 发布构建页](https://source.android.com/docs/core/architecture/kernel/gki-release-builds)（`Apache-2.0` / `CC-BY-4.0`）
+- [AOSP `kernel/common`](https://android.googlesource.com/kernel/common/)（`GPL-2.0-only`）
+- [Device Tree Specification](https://www.devicetree.org/)（`Apache-2.0`）
+- [Linux Kernel Archives](https://www.kernel.org/) 与 [Linux Kernel 官方文档](https://docs.kernel.org/)（`GPL-2.0-only`）
+- 完整 52 条上游参考资料目录：[paeoniaos.com/zh/community/references](https://paeoniaos.com/zh/community/references)
 
 ## 相关链接与协议
 
