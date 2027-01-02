@@ -42,16 +42,16 @@ Catch `EXTENDED_MODVERSIONS` symbol CRC drift, ARM64 GOT (`311/312`) relocations
 
 | CLI Command | Source Module | What It Checks |
 | :--- | :--- | :--- |
-| `gki-abi-gate` | `abi-gate.py` | Verifies zero symbol CRC drift between stock vendor `.ko` modules and custom `vmlinux.symvers`. |
+| `gki-abi-gate` | `abi-gate.py` | Verifies zero symbol CRC drift between stock `.ko` and `vmlinux.symvers`. |
 | `gki-kcfi-ko-gate` | `kcfi-ko-gate.py` | Rejects ARM64 GOT relocations and checks `.this_module` size and KCFI metadata. |
 | `gki-kmi-check` | `kmi-check.py` | Checks GKI KMI symbol lists against custom kernel exports. |
-| `gki-btf-diff` | `btf-diff.py` | Compares `.BTF` struct layouts and prototypes between stock `Image` and custom `vmlinux`. |
+| `gki-btf-diff` | `btf-diff.py` | Compares `.BTF` struct layouts between stock `Image` and custom `vmlinux`. |
 | `gki-module-inventory` | `module-inventory.py` | Computes `.ko` dependency graphs, load order, and missing symbol closures. |
 | `gki-export-mod-symvers` | `export-mod-symvers.py` | Extracts `Module.symvers` directly from a `.ko` directory without `modpost`. |
 | `gki-fdtdiff` | `fdtdiff.py` | Diffs `.dtb` and `.dtbo` nodes, properties, and overlay fixups structurally. |
 | `gki-mkdtboimg` | `mkdtboimg.py` | Packs bit-exact Android `dtbo.img` tables from compiled `.dtbo` files. |
 | `gki-dtbo-extract` | `dtbo-extract.py` | Lists and extracts individual `.dtbo` entries from `dtbo.img`. |
-| `KoElf` library | `_elfmod.py` | Pure-Python ELF64 `.ko` parser supporting classic `__versions` and `EXTENDED_MODVERSIONS`. |
+| `KoElf` library | `_elfmod.py` | Pure-Python ELF64 `.ko` parser (`__versions` & `EXTENDED_MODVERSIONS`). |
 
 ## Quickstart (Verified Offline)
 
