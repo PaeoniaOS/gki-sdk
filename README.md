@@ -61,9 +61,9 @@ All commands below run out of the box on a fresh clone with Python `>= 3.9` (zer
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 
-# 1. Run built-in unit tests and repository hygiene checks
+# 1. Run built-in unit tests and unified organization hygiene gate
 python3 -m unittest discover -s tests -v
-python3 scripts/check_hygiene.py
+PYTHONDONTWRITEBYTECODE=1 python3 -O -B ../.github/scripts/hygiene_gate.py --root . --profile default
 
 # 2. Try gki-mkdtboimg, gki-dtbo-extract, and gki-kmi-check on synthetic minimal inputs
 DEMO="$(mktemp -d)"
@@ -104,4 +104,4 @@ gki-kcfi-ko-gate --dir "$OUT_KMOD_DIR"
 ## Links & License
 
 - Docs & consumers: [`paeoniaos.com/tools/gki-sdk`](https://paeoniaos.com/tools/gki-sdk) | [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | [`xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree)
-- License & contributing: [MIT](LICENSE) (`scripts/check_hygiene.py` is `Apache-2.0`). Commits require DCO 1.1 sign-off (`git commit -s`); see [`CONTRIBUTING.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md). Independent open-source project, unaffiliated with any hardware vendor.
+- License & contributing: [MIT](LICENSE). Commits require DCO 1.1 sign-off (`git commit -s`); see [`CONTRIBUTING.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md). Independent open-source project, unaffiliated with any hardware vendor.

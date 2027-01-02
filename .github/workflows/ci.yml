@@ -1,4 +1,4 @@
-# CI Scope — Verifies: reusable org hygiene & DCO 1.1 gate, local check_hygiene.py, Python syntax compilation, synthetic in-memory ELF64/BTF/KCFI/KMI/DTBO unit tests covering all 9 CLI tools (positive & negative paths), and editable pip install of all 9 entry points.
+# CI Scope — Verifies: reusable org hygiene & DCO 1.1 gate, Python syntax compilation, synthetic in-memory ELF64/BTF/KCFI/KMI/DTBO unit tests covering all 9 CLI tools (positive & negative paths), and editable pip install of all 9 entry points.
 # CI Scope — Does NOT verify: real OEM .ko/vmlinux/Image binaries, Linux kernel compilation, or on-device kernel module loading.
 name: PaeoniaOS/gki-sdk Unit Tests & Hygiene Gate
 
@@ -24,8 +24,6 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Run Local Hygiene Check
-        run: python3 scripts/check_hygiene.py
       - name: Run Zero-Blob Unit Tests & CLI Smoke Suite
         run: |
           python3 -m py_compile gki_porting_sdk/*.py gki_porting_sdk/tools/*.py tests/*.py
