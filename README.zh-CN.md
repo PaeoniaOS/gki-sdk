@@ -61,9 +61,9 @@
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 
-# 1. 运行内置单元测试与仓库卫生门禁
+# 1. 运行内置单元测试与组织统一卫生门禁
 python3 -m unittest discover -s tests -v
-python3 scripts/check_hygiene.py
+PYTHONDONTWRITEBYTECODE=1 python3 -O -B ../.github/scripts/hygiene_gate.py --root . --profile default
 
 # 2. 基于最小合成输入离线验证 gki-mkdtboimg、gki-dtbo-extract 与 gki-kmi-check
 DEMO="$(mktemp -d)"
@@ -104,4 +104,4 @@ gki-kcfi-ko-gate --dir "$OUT_KMOD_DIR"
 ## 相关链接与协议
 
 - 文档与消费仓：[`paeoniaos.com/zh/tools/gki-sdk`](https://paeoniaos.com/zh/tools/gki-sdk) | [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS) | [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | [`xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree)
-- 协议与贡献：[MIT](LICENSE)（`scripts/check_hygiene.py` 为 `Apache-2.0`）。提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`CONTRIBUTING.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。独立开源项目，与任何硬件厂商无隶属关系。
+- 协议与贡献：[MIT](LICENSE)。提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`CONTRIBUTING.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。独立开源项目，与任何硬件厂商无隶属关系。
